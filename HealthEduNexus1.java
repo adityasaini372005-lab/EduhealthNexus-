@@ -1,7 +1,5 @@
 import java.util.*;
 import java.io.*;
-
-// Model Classes
 class User {
     private String name;
     private int age;
@@ -84,15 +82,13 @@ class SymptomChecker {
         }
     }
 }
-
-// ===== Service Classes =====
 class ReminderManager extends Thread {
     private boolean running = false;
 
     public void run() {
         while (running) {
             try {
-                Thread.sleep(60000); // 10 seconds
+                Thread.sleep(60000); 
                 System.out.println("[Reminder] Stay hydrated and take breaks!");
             } catch (InterruptedException e) {
                 System.out.println("Reminder stopped.");
@@ -114,7 +110,7 @@ class LearningTracker {
     }
 
     public void showProgress() {
-        System.out.println("\n📚 Completed Topics:");
+        System.out.println("Completed Topics:");
         for (String topic : completedTopics) {
             System.out.println("✓ " + topic);
         }
@@ -138,17 +134,15 @@ class QuizService {
             int ans = scanner.nextInt();
             if (q.isCorrect(ans - 1)) {
                 score++;
-                System.out.println("✅ Correct!");
+                System.out.println("Correct!");
             } else {
-                System.out.println("❌ Wrong!");
+                System.out.println("Wrong!");
             }
         }
 
         System.out.println("\n🏆 Your Score: " + score + "/" + quizzes.size());
     }
 }
-
-// ===== FileHandler Class =====
 class FileHandler {
     public static List<HealthTopic> loadTopics(String filePath) {
         List<HealthTopic> topics = new ArrayList<>();
@@ -182,8 +176,6 @@ class FileHandler {
         return quizzes;
     }
 }
-
-// ===== Main Application =====
 public class HealthEduNexus1 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -217,7 +209,7 @@ public class HealthEduNexus1 {
                 case 1:
                     List<HealthTopic> topics = FileHandler.loadTopics("topics.txt");
                     for (HealthTopic topic : topics) {
-                        System.out.println("\n📘 " + topic.getTitle());
+                        System.out.println("\n " + topic.getTitle());
                         System.out.println(topic.getContent());
                         tracker.markCompleted(topic.getTitle());
                     }
@@ -244,4 +236,5 @@ public class HealthEduNexus1 {
         }
     }
 }
+
 
